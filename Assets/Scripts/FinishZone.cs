@@ -1,20 +1,30 @@
 using UnityEngine;
 
-public class FinishTrigger : MonoBehaviour
+public class FinishZone : MonoBehaviour
 {
-    private bool _isFinished = false;
+    [SerializeField] private FinishScreen finishScreen;
+
+    private bool finished = false;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && !_isFinished)
+        if (other.CompareTag("Player") && !finished)
         {
-            _isFinished = true;
+            finished = true;
 
-            float timeSpent = Time.timeSinceLevelLoad;
+            float finishTime = Time.timeSinceLevelLoad;
 
-            float roundedTime = Mathf.Round(timeSpent * 10f) / 10f;
+            Debug.Log("Уровень пройден! Время: " +
+                      finishTime.ToString("F2") + " секунд");
 
-            Debug.Log(" Уровень пройден! Время прохождения: " + roundedTime + " сек.");
+            if (finishScreen != null)
+            {
+                finishScreen.ShowFinish(finishTime);
+            }
+            else
+            {
+                Debug.LogError("FinishScreen не подключен!");
+            }
         }
     }
 }
