@@ -112,3 +112,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Mixamo source files and locally generated avatar
+/Assets/AnimationSaiganov/MixamoLocal/
+/Assets/AnimationSaiganov/MixamoLocal.meta
